@@ -1,0 +1,18 @@
+# Local / VPS deployment. The named volume is what keeps SQLite alive across
+# `docker compose up --build`.
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      # Overrides whatever DATABASE_URL is in .env — inside the container the
+      # database must live on the mounted volume.
+      DATABASE_URL: "file:/data/personal-os.db"
+    volumes:
+      - personal-os-data:/data
+    restart: unless-stopped
+
+volumes:
+  personal-os-data:

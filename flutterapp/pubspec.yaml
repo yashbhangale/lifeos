@@ -1,0 +1,51 @@
+name: lifeos
+description: "Personal OS — your calendar, tasks, journal, notes, goals and health in one place."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+# ── Version policy ────────────────────────────────────────────────────────────
+# Pinned with caret ranges. If `flutter pub get` reports a resolution conflict on
+# your installed Flutter, paste the error back — we bump the offending line rather
+# than loosening everything. Native-build plugins that need their own Android
+# config (flutter_appauth → P3, health → P2b) are deliberately NOT here yet, so
+# the P1 build can't be blocked by their platform setup.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State + routing
+  provider: ^6.1.2
+  go_router: ^14.6.2
+
+  # Networking (Google REST + AI providers are raw HTTP)
+  http: ^1.2.2
+
+  # Local storage
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  flutter_secure_storage: ^9.2.2
+
+  # Time + formatting — the timezone package is mandatory (see core/date.dart)
+  timezone: ^0.9.4
+  intl: ^0.19.0
+
+  # Misc
+  uuid: ^4.5.1
+  url_launcher: ^6.3.1
+  google_fonts: ^6.2.1
+
+  # Native OAuth — system browser + PKCE (P3). The API used in lib/google/oauth.dart
+  # is stable from v6+; if `flutter pub get` reports an SDK/resolution conflict on
+  # your Flutter, paste it and we pin a compatible version rather than loosening others.
+  flutter_appauth: ^12.0.2
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

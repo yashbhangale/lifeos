@@ -1,0 +1,1 @@
+ /home/yash/Desktop/lifeos/flutterapp/.dart_tool/flutter_build/183cdeba10b34bef3d261da0786ded09/build_hooks_result.json:  /home/yash/Desktop/lifeos/flutterapp/.dart_tool/package_config.json /home/yash/Desktop/lifeos/flutterapp/pubspec.yaml /home/yash/flutter/bin/cache/dart-sdk/version

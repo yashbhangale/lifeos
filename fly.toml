@@ -1,0 +1,33 @@
+# Fly.io config. Replace `app` with your own name, then:
+#
+#   fly launch --no-deploy --copy-config
+#   fly volumes create personal_os_data --size 1
+#   fly secrets set GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... SESSION_SECRET=... \
+#                   GOOGLE_REDIRECT_URI=https://<app>.fly.dev/api/auth/callback \
+#                   ALLOWED_EMAIL=you@gmail.com AI_API_KEY=...
+#   fly deploy
+
+app = "personal-os"
+primary_region = "sin"
+
+[build]
+
+[env]
+  PORT = "3000"
+  DATABASE_URL = "file:/data/personal-os.db"
+
+[[mounts]]
+  source = "personal_os_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # SQLite means one writer: never run more than a single machine.
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

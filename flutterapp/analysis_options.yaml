@@ -1,0 +1,24 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Keep these as warnings, not build-breaking errors, during the phased port.
+    todo: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+linter:
+  rules:
+    # The area-hue keys, cache prefixes and endpoint strings are deliberately
+    # spelled out for parity with the TypeScript source; don't force const-folding
+    # or reformatting that would obscure the 1:1 mapping.
+    prefer_const_constructors: true
+    prefer_final_locals: true
+    avoid_print: true
+    use_super_parameters: true
