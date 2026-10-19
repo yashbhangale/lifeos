@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Personal OS">
-  <!-- Maskable: full-bleed background, glyph inside the 80% safe zone so
-       Android can crop to a circle or squircle without clipping it. -->
-  <rect width="512" height="512" fill="#161616"/>
-  <rect x="166" y="180" width="180" height="30" rx="15" fill="#fafafa"/>
-  <rect x="166" y="241" width="126" height="30" rx="15" fill="#fafafa" opacity="0.72"/>
-  <rect x="166" y="302" width="78" height="30" rx="15" fill="#fafafa" opacity="0.45"/>
-</svg>

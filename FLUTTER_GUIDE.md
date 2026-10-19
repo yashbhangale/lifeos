@@ -1,10 +1,8 @@
 # Personal OS — Flutter (Android)
 
-A native Android port of the `lifeos` Next.js app. It reproduces the web app
-**on-device**: Google Calendar, Tasks, Docs (journal) and Drive (notes) stay the
+The LifeOS Flutter app for Android. It runs **on-device**: Google Calendar, Tasks, Docs (journal) and Drive (notes) stay the
 source of truth via the Google REST APIs; a local **SQLite** database holds goals,
-health metrics, settings, AI chats and a TTL cache. Health comes from **Health
-Connect**. The AI assistant is agentic and uses **your own API key**.
+health metrics, settings, AI chats and a TTL cache. **Health Connect** integration is planned; manual health logging is available. The AI assistant is agentic and uses **your own API key**.
 
 > **Build model.** This project is hand-written file-by-file and compiled by you.
 > We build in **phases**, each ending in a gate where you run
@@ -58,13 +56,13 @@ project name this code expects, copying its `android/` in, then deleting it.
 The identity is fixed: **package / applicationId `com.lifeos.lifeos`**.
 
 ```bash
-cd /home/yash/Desktop/lifeos
+cd /path/to/lifeos
 
 # 1. Scaffold a throwaway just to obtain a matching android/ folder.
 flutter create --org com.lifeos --project-name lifeos --platforms=android _scaffold
 
-# 2. Copy ONLY its android/ into flutterapp/ (keep our lib/ and pubspec.yaml).
-cp -r _scaffold/android flutterapp/android
+# 2. Copy its android/ only if the existing platform folder is missing (keep lib/ and pubspec.yaml).
+test -d android || cp -r _scaffold/android android
 
 # 3. Delete the throwaway.
 rm -rf _scaffold
@@ -73,7 +71,7 @@ rm -rf _scaffold
 Then apply the two edits below, and build:
 
 ```bash
-cd /home/yash/Desktop/lifeos/flutterapp
+cd /path/to/lifeos
 flutter pub get
 flutter analyze
 flutter run
