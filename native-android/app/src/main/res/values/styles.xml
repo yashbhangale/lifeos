@@ -1,0 +1,29 @@
+<resources>
+    <color name="background">#080F19</color>
+    <color name="surface">#142A39</color>
+    <color name="cyan">#72EEFF</color>
+    <color name="text">#EFF8FF</color>
+    <color name="muted">#ADBFCD</color>
+    <color name="hud_grid">#35556C</color>
+    <string name="app_name">LifeOS Launcher</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@drawable/hud_background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:colorAccent">@color/cyan</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="NavigationButton" parent="android:style/Widget.Material.Button.Borderless">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">@drawable/hud_nav_item</item>
+    </style>
+</resources>

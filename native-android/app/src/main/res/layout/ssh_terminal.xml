@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <Button android:id="@+id/ssh_profile" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:gravity="start|center_vertical" android:textAllCaps="false"
+            android:textColor="@color/cyan" />
+        <Button android:id="@+id/ssh_connect" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content" android:layout_height="48dp"
+            android:textAllCaps="false" android:textColor="@color/cyan" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/ssh_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite" android:paddingStart="8dp" android:paddingEnd="8dp"
+        android:paddingBottom="8dp" android:maxLines="3" android:textSize="13sp" android:textColor="@color/muted" />
+
+    <Button android:id="@+id/ssh_authorize" style="?android:attr/borderlessButtonStyle"
+        android:layout_width="match_parent" android:layout_height="48dp" android:textAllCaps="false"
+        android:text="Authorize in Tailscale" android:textColor="@color/cyan" android:visibility="gone" />
+
+    <com.lifeos.launcher.TerminalSurface android:id="@+id/ssh_surface"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:padding="6dp" android:background="@drawable/terminal_border" />
+
+    <HorizontalScrollView android:id="@+id/ssh_key_scroll" android:layout_width="match_parent"
+        android:layout_height="48dp" android:scrollbars="none">
+        <LinearLayout android:id="@+id/ssh_keys" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:orientation="horizontal" />
+    </HorizontalScrollView>
+</LinearLayout>

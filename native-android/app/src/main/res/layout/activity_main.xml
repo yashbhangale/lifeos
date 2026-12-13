@@ -1,0 +1,51 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingStart="15dp" android:paddingEnd="15dp"
+    android:background="@drawable/hud_background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="53dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="LifeOS" android:textColor="@color/cyan"
+            android:textSize="19sp" android:textStyle="bold" android:letterSpacing=".06"
+            android:fontFamily="monospace" />
+        <Button android:id="@+id/settings" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content" android:layout_height="48dp"
+            android:text="Settings" android:textAllCaps="false" android:textColor="@color/muted" />
+    </LinearLayout>
+
+    <com.lifeos.launcher.SwipePagesLayout android:id="@+id/page_frame"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ScrollView android:id="@+id/page_scroll" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:fillViewport="true">
+            <LinearLayout android:id="@+id/page" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingBottom="12dp" />
+        </ScrollView>
+        <LinearLayout android:id="@+id/drawer" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+            <EditText android:id="@+id/search" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Search apps"
+                android:paddingStart="12dp" android:paddingEnd="12dp" android:minHeight="48dp"
+                android:background="@drawable/hud_panel"
+                android:inputType="text" android:imeOptions="actionSearch" android:singleLine="true" />
+            <TextView android:id="@+id/apps_count" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:paddingTop="9dp" android:paddingBottom="6dp"
+                android:textSize="13sp" android:textColor="@color/muted" android:fontFamily="monospace" />
+            <ListView android:id="@+id/apps" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" android:dividerHeight="1dp" />
+        </LinearLayout>
+        <FrameLayout android:id="@+id/ssh_page" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:visibility="gone" />
+    </com.lifeos.launcher.SwipePagesLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="4dp"
+        android:paddingBottom="4dp" android:background="@drawable/hud_panel">
+        <Button android:id="@+id/home" style="@style/NavigationButton" android:text="Home" />
+        <Button android:id="@+id/all_apps" style="@style/NavigationButton" android:text="Apps" />
+        <Button android:id="@+id/google" style="@style/NavigationButton" android:text="Google" />
+        <Button android:id="@+id/lab" style="@style/NavigationButton" android:text="Lab" />
+        <Button android:id="@+id/ssh" style="@style/NavigationButton" android:text="SSH" />
+    </LinearLayout>
+</LinearLayout>

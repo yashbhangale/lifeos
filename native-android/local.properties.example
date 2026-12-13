@@ -1,0 +1,14 @@
+# Copy optional personal settings into local.properties.
+# Android Studio can generate sdk.dir, or export ANDROID_HOME instead.
+
+# Provide a domain only if you use the matching service subdomains.
+lifeos.LAB_DOMAIN=
+
+# Optional OpenSSH home-lab preset. Enter the verified host key fingerprint.
+lifeos.SSH_HOST=
+lifeos.SSH_USER=
+lifeos.SSH_FINGERPRINT=
+
+# Optional Tailscale SSH preset. This profile uses the phone's tailnet identity.
+lifeos.TAILSCALE_SSH_HOST=
+lifeos.TAILSCALE_SSH_FINGERPRINT=
