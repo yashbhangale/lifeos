@@ -18,8 +18,8 @@ android {
         applicationId = providers.gradleProperty("lifeos.applicationId").getOrElse("com.lifeos.launcher")
         minSdk = 26
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.4.0"
+        versionCode = 7
+        versionName = "1.4.1"
         for (name in listOf("LAB_DOMAIN", "SSH_HOST", "SSH_USER", "SSH_FINGERPRINT", "TAILSCALE_SSH_HOST",
             "TAILSCALE_SSH_FINGERPRINT")) {
             val value = localSettings.getProperty("lifeos.$name", "")

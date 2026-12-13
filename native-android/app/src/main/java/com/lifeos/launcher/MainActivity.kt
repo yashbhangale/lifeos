@@ -244,7 +244,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun launch(app: PhoneApp) {
-        runCatching { startActivity(Intent.makeMainActivity(app.component)) }
+        val intent = Intent.makeMainActivity(app.component)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+        runCatching { startActivity(intent) }
             .onFailure { message("This app is unavailable."); loadApps() }
     }
 
